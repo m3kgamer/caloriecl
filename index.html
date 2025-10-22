@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Calorie Calculator</title>
+    <meta name="description" content="Calculate your daily calorie needs based on your body metrics">
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-50: #f0f9ff;
+            --primary-100: #e0f2fe;
+            --primary-200: #bae6fd;
+            --primary-300: #7dd3fc;
+            --primary-400: #38bdf8;
+            --primary-500: #0ea5e9;
+            --primary-600: #0284c7;
+            --primary-700: #0369a1;
+            --primary-800: #075985;
+            --primary-900: #0c4a6e;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-600);
+            color: white;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-700);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-700);
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--primary-200);
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-50);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            padding: 1.5rem;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .macro-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .macro-protein { border-left: 4px solid #ef4444; }
+        .macro-carbs { border-left: 4px solid #3b82f6; }
+        .macro-fat { border-left: 4px solid #f59e0b; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-gray-900">Calorie Calculator</h1>
+                <div class="space-x-4">
+                    <a href="index.html" class="btn-primary">Daily Calories</a>
+                    <a href="food-tracker.html" class="btn-secondary">Food Tracker</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-gray-900 mb-4">
+                Daily Calorie Calculator
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Calculate your daily calorie needs based on your body metrics, activity level, and goals. 
+                Get personalized recommendations for optimal health and fitness.
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+            <!-- Personal Information Card -->
+            <div class="card mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Personal Information</h2>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="age" class="block text-sm font-medium text-gray-700 mb-2">Age</label>
+                        <input id="age" type="number" placeholder="25" class="input-field" min="1" max="120">
+                    </div>
+                    <div>
+                        <label for="gender" class="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+                        <select id="gender" class="input-field">
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="height" class="block text-sm font-medium text-gray-700 mb-2">Height (cm)</label>
+                        <input id="height" type="number" placeholder="175" class="input-field" min="50" max="250">
+                    </div>
+                    <div>
+                        <label for="weight" class="block text-sm font-medium text-gray-700 mb-2">Weight (kg)</label>
+                        <input id="weight" type="number" placeholder="70" class="input-field" min="20" max="300">
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="activity" class="block text-sm font-medium text-gray-700 mb-2">Activity Level</label>
+                    <select id="activity" class="input-field">
+                        <option value="">Select Activity Level</option>
+                        <option value="1.2">Sedentary (little/no exercise)</option>
+                        <option value="1.375">Lightly Active (light exercise 1-3 days/week)</option>
+                        <option value="1.55">Moderately Active (moderate exercise 3-5 days/week)</option>
+                        <option value="1.725">Very Active (hard exercise 6-7 days/week)</option>
+                        <option value="1.9">Extremely Active (very hard exercise, physical job)</option>
+                    </select>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="goal" class="block text-sm font-medium text-gray-700 mb-2">Goal</label>
+                    <select id="goal" class="input-field">
+                        <option value="">Select Goal</option>
+                        <option value="maintain">Maintain Weight</option>
+                        <option value="lose">Lose Weight</option>
+                        <option value="gain">Gain Weight</option>
+                    </select>
+                </div>
+                
+                <button onclick="calculateCalories()" class="btn-primary w-full text-lg py-3">
+                    Calculate My Daily Calories
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="hidden">
+                <!-- Main Result Card -->
+                <div class="result-card card mb-8">
+                    <div class="text-center">
+                        <h2 class="text-3xl font-bold mb-4">Your Daily Calorie Target</h2>
+                        <div class="text-6xl font-bold mb-2" id="daily-calories">0</div>
+                        <div class="text-xl opacity-90">calories per day</div>
+                        <div class="mt-4 text-sm opacity-75" id="goal-description"></div>
+                    </div>
+                </div>
+
+                <!-- Detailed Breakdown -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="macro-card card">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Protein</h3>
+                        <div class="text-3xl font-bold text-red-600 mb-1" id="protein-grams">0g</div>
+                        <div class="text-sm text-gray-600" id="protein-calories">0 calories</div>
+                        <div class="text-xs text-gray-500 mt-2">Essential for muscle building and repair</div>
+                    </div>
+                    
+                    <div class="macro-card card">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Carbohydrates</h3>
+                        <div class="text-3xl font-bold text-blue-600 mb-1" id="carbs-grams">0g</div>
+                        <div class="text-sm text-gray-600" id="carbs-calories">0 calories</div>
+                        <div class="text-xs text-gray-500 mt-2">Primary energy source for your body</div>
+                    </div>
+                    
+                    <div class="macro-card card">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Fat</h3>
+                        <div class="text-3xl font-bold text-amber-600 mb-1" id="fat-grams">0g</div>
+                        <div class="text-sm text-gray-600" id="fat-calories">0 calories</div>
+                        <div class="text-xs text-gray-500 mt-2">Important for hormone production</div>
+                    </div>
+                </div>
+
+                <!-- Calculation Details -->
+                <div class="card">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Calculation Details</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-2">BMR (Basal Metabolic Rate)</h4>
+                            <div class="text-2xl font-bold text-gray-900 mb-1" id="bmr-value">0</div>
+                            <div class="text-sm text-gray-600">Calories burned at rest</div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-2">TDEE (Total Daily Energy Expenditure)</h4>
+                            <div class="text-2xl font-bold text-gray-900 mb-1" id="tdee-value">0</div>
+                            <div class="text-sm text-gray-600">Calories burned with activity</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                        <h4 class="font-semibold text-blue-900 mb-2">Formula Used</h4>
+                        <p class="text-sm text-blue-800">
+                            <strong>Mifflin-St Jeor Equation:</strong><br>
+                            Men: BMR = (10 × weight) + (6.25 × height) - (5 × age) + 5<br>
+                            Women: BMR = (10 × weight) + (6.25 × height) - (5 × age) - 161<br>
+                            TDEE = BMR × Activity Factor
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="text-center mt-8">
+                    <a href="food-tracker.html" class="btn-primary text-lg px-8 py-3 mr-4">
+                        Track My Food Intake
+                    </a>
+                    <button onclick="resetCalculator()" class="btn-secondary text-lg px-8 py-3">
+                        Calculate Again
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-16 pt-8 border-t border-gray-200">
+            <p class="text-gray-500">
+                Built with HTML, Tailwind CSS & JavaScript • For educational purposes
+            </p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="calorie-calculator.js"></script>
+</body>
+</html>
